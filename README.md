@@ -4,7 +4,7 @@
 
 ## Ссылка
 
-mind-wheat-omega.vercel.app
+https://mind-wheat-omega.vercel.app
 
 ## О проекте
 
