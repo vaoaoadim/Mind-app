@@ -4,7 +4,7 @@
 
 ## Ссылка
 
-https://planer-eight.vercel.app/
+mind-wheat-omega.vercel.app
 
 ## О проекте
 
