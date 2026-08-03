@@ -1,0 +1,3180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="@mind" />
+
+  <meta name="theme-color" content="#050816" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="shortcut icon" href="favicon-32.png" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <title>@mind</title>
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --bg2:#ffffff;
+      --text:#0b1220;
+      --muted:rgba(11,18,32,.55);
+      --card:rgba(255,255,255,.78);
+      --card2:rgba(255,255,255,.62);
+      --border:rgba(11,18,32,.12);
+      --border2:rgba(109,94,252,.22);
+      --accent:#6d5efc;
+      --accent2:#a78bfa;
+      --shadow: 0 12px 34px rgba(2,6,23,.12);
+      --shadow2: 0 18px 50px rgba(109,94,252,.28);
+      --radius:22px;
+
+      --bottomBarH: 92px;
+
+      --selectArrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%230b1220' d='M7 10l5 5l5-5z'/%3E%3C/svg%3E");
+    }
+
+    [data-theme="dark"]{
+      --bg:#050816;
+      --bg2:#070a1a;
+
+      --text:#e9ecf3;
+      --muted:rgba(233,236,243,.62);
+      --card:rgba(7,10,26,.74);
+      --card2:rgba(7,10,26,.62);
+
+      --border:rgba(233,236,243,.14);
+      --border2:rgba(167,139,250,.28);
+
+      --selectArrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23e9ecf3' d='M7 10l5 5l5-5z'/%3E%3C/svg%3E");
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color-scheme: light dark;
+      overflow: hidden;
+      overflow-y: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      touch-action: manipulation;
+    
+      min-height: calc(100vh + env(safe-area-inset-bottom));
+    }
+
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      bottom: calc(-1 * env(safe-area-inset-bottom));
+      z-index: -1;
+      background:
+        radial-gradient(900px 700px at 20% 10%, rgba(109,94,252,.18), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(167,139,250,.16), transparent 60%),
+        radial-gradient(900px 700px at 60% 92%, rgba(109,94,252,.10), transparent 70%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+
+
+    .app{
+      height: calc(var(--vh, 1vh) * 100 + env(safe-area-inset-bottom));
+      min-height: calc(100vh + env(safe-area-inset-bottom));
+      display:flex;
+      flex-direction:column;
+      overflow: hidden;
+      overflow-y: hidden;
+      overscroll-behavior: none;
+      background:
+        radial-gradient(900px 700px at 20% 10%, rgba(109,94,252,.18), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(167,139,250,.16), transparent 60%),
+        radial-gradient(900px 700px at 60% 92%, rgba(109,94,252,.10), transparent 70%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+
+    .top{
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 10px;
+      padding-top: calc(16px + env(safe-area-inset-top));
+    }
+
+    .header{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ display:flex; flex-direction:column; gap:2px; }
+    .h-title{ font-weight:900; font-size:18px; letter-spacing:.2px; color:var(--text); }
+    .h-sub{ font-size:12px; color:var(--muted); }
+
+    .iconBtn{
+      width:44px;height:44px;border-radius:16px;
+      border:1px solid var(--border);
+      background:var(--card);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+      cursor:pointer;
+      color:var(--text);
+      display:flex;align-items:center;justify-content:center;
+      user-select:none;
+    }
+
+    .metrics{ display:flex; gap:10px; margin-top:12px; }
+    .metric{
+      flex:1;min-width:0;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:10px 12px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .metric .k{ font-size:11px; color:var(--muted); }
+    .metric .v{ margin-top:2px; font-size:16px; font-weight:900; color:var(--text); }
+
+    .main{
+      flex: 1 1 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+
+      padding: 0 16px;
+      overflow:hidden;
+
+      padding-bottom: calc(var(--bottomBarH) + env(safe-area-inset-bottom));
+    }
+
+    .sphereSection{
+      width:100%;
+      max-width:430px;
+      flex: 0 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding-bottom: 8px;
+    }
+
+    .sphereWrap{
+      position:relative;
+      width: min(420px, 92vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(closest-side at 50% 44%, rgba(109,94,252,.14), transparent 68%),
+        radial-gradient(closest-side at 60% 60%, rgba(167,139,250,.10), transparent 70%);
+      touch-action:none;
+      contain: layout paint style;
+      isolation:isolate;
+    }
+
+    .sphereHint{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+      z-index:5;
+      opacity:0;
+      transition: opacity .55s ease, transform .55s ease;
+      transform: translateY(6px);
+    }
+    .sphereHint.visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+    .sphereHint.hidden{
+      opacity:0;
+      pointer-events:none;
+      transform: translateY(6px);
+    }
+    .sphereHintInner{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(167,139,250,.40);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,.96), rgba(255,255,255,.78)),
+        radial-gradient(circle at 90% 120%, rgba(167,139,250,.36), rgba(109,94,252,.12));
+      backdrop-filter: blur(18px);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--muted);
+      letter-spacing: .04em;
+      box-shadow:
+        0 10px 32px rgba(2,6,23,.18),
+        0 0 0 1px rgba(255,255,255,.45) inset;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      animation: sphereHintPulse 2.4s ease-in-out infinite;
+    }
+    .sphereHintInner::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 0% 0%, rgba(255,255,255,.6), transparent 55%);
+      opacity:.65;
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+    .sphereHintInner-icon{
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, rgba(255,255,255,.15));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.55), 0 4px 10px rgba(15,23,42,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 11px;
+    }
+    .sphereHintInner-text{
+      position:relative;
+      z-index:1;
+    }
+    [data-theme="dark"] .sphereHintInner{
+      background:
+        radial-gradient(circle at 10% 0%, rgba(15,23,42,.96), rgba(15,23,42,.88)),
+        radial-gradient(circle at 90% 120%, rgba(167,139,250,.45), rgba(109,94,252,.24));
+      border-color: rgba(167,139,250,.60);
+      box-shadow:
+        0 14px 40px rgba(0,0,0,.65),
+        0 0 0 1px rgba(15,23,42,.85) inset;
+      color: rgba(226,232,240,.96);
+    }
+    @keyframes sphereHintPulse{
+      0%,100%{
+        transform: translateY(0) scale(1);
+        opacity:1;
+      }
+      40%{
+        transform: translateY(-2px) scale(1.02);
+        opacity:1;
+      }
+      60%{
+        transform: translateY(0) scale(1.01);
+        opacity:.96;
+      }
+    }
+
+    .softGlow{
+      position:absolute; inset:-40px;
+      background: radial-gradient(closest-side, rgba(167,139,250,.18), transparent 70%);
+      filter: blur(18px);
+      opacity:.75;
+      pointer-events:none;
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+    @keyframes breathe{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.06); } }
+
+    .sphere{ position:absolute; inset:0; transform-style:preserve-3d; will-change:transform; contain:layout paint style; }
+    .node{ position:absolute; left:50%; top:50%; transform-style:preserve-3d; will-change:transform; backface-visibility:hidden; -webkit-backface-visibility:hidden; contain:layout paint style; filter:none; }
+
+    .chip{
+      --chipBg: color-mix(in srgb, var(--card) 96%, white 4%);
+      --chipBorder: color-mix(in srgb, var(--border) 76%, var(--accent) 24%);
+      --chipText: var(--text);
+      position: relative;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--chipBorder);
+      background: var(--chipBg);
+      box-shadow: 0 3px 10px rgba(2,6,23,.05);
+      color: var(--chipText);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .12s ease, opacity .12s ease, border-color .12s ease, background-color .12s ease;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      isolation: isolate;
+      overflow: hidden;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .chip::before{
+      content:none;
+    }
+    .chip > *{
+      position: relative;
+      z-index: 1;
+    }
+    .chip:active{ transform: scale(.98); }
+    .chip:hover{ box-shadow: 0 4px 12px rgba(2,6,23,.06); }
+    .chip .e{ font-size:16px; }
+
+    [data-theme="dark"] .chip{
+      --chipBg: color-mix(in srgb, var(--card) 92%, var(--bg2) 8%);
+      --chipBorder: color-mix(in srgb, var(--border) 62%, var(--accent2) 38%);
+      --chipText: var(--text);
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    }
+    [data-theme="dark"] .chip::before{
+      content:none;
+    }
+
+
+    .bottomBar{
+      position:fixed;
+      left:0; right:0;
+      bottom:0;
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(255,255,255,0), var(--card));
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display:flex;
+      justify-content:center;
+      z-index:20;
+      transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    }
+    [data-theme="dark"] .bottomBar{
+      background: linear-gradient(180deg, rgba(0,0,0,0), var(--card));
+    }
+    body.modal-open .bottomBar{
+      opacity:0;
+      visibility:hidden;
+      transform: translateY(calc(100% + env(safe-area-inset-bottom)));
+      pointer-events:none;
+    }
+
+
+    .bottomStack{
+      width: min(430px, 100%);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .primaryBtn{
+      width: 100%;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid rgba(109,94,252,.25);
+      background: linear-gradient(135deg, rgba(109,94,252,.95), rgba(167,139,250,.85));
+      color:#fff;
+      font-weight: 950;
+      letter-spacing:.2px;
+      box-shadow: var(--shadow2);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+    }
+
+    .secondaryBtn{
+      width:100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(109,94,252,.18);
+      background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.52));
+      color: var(--text);
+      font-weight: 950;
+      letter-spacing:.15px;
+      box-shadow: 0 14px 42px rgba(2,6,23,.10);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+      backdrop-filter: blur(14px);
+    }
+    [data-theme="dark"] .secondaryBtn{
+      background: linear-gradient(135deg, rgba(7,10,26,.70), rgba(7,10,26,.52));
+      border-color: rgba(167,139,250,.20);
+      box-shadow: 0 18px 55px rgba(0,0,0,.40);
+      color: var(--text);
+    }
+
+    .tinyBtn{
+      width:100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(109,94,252,.18);
+      background: rgba(255,255,255,.42);
+      color: var(--text);
+      font-weight: 950;
+      letter-spacing:.12px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      user-select:none;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(2,6,23,.08);
+    }
+    [data-theme="dark"] .tinyBtn{
+      background: rgba(7,10,26,.46);
+      border-color: rgba(167,139,250,.18);
+      box-shadow: 0 14px 40px rgba(0,0,0,.38);
+    }
+
+    .modalBg{
+      position:fixed;
+      inset:0;
+      bottom: calc(-1 * env(safe-area-inset-bottom));
+      background: rgba(0,0,0,.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+      z-index:50;
+    }
+    .modalBg.show{ display:flex; }
+
+    .modal{
+      width: min(560px, 100%);
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      max-height: 86vh;
+      overflow:hidden;
+      overscroll-behavior: contain;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .modal.scrollable{
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    .modalTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modalTitle{ font-weight: 950; font-size: 14px; color: var(--text); }
+    .modalHint{
+      margin-top:6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.35;
+    }
+
+    .editor{
+      margin-top:12px;
+      min-height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      outline:none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.4;
+      overflow:auto;
+      -webkit-user-select:text;
+      user-select:text;
+    
+      white-space: pre-wrap;
+      tab-size: 4;
+}
+    .editor:empty:before{ content: attr(data-placeholder); color: var(--muted); }
+
+    .saveBtn{
+      margin-top:12px;
+      width: 100%;
+      height: 48px;
+      border-radius: 18px;
+      border: 1px solid rgba(109,94,252,.25);
+      background: linear-gradient(135deg, rgba(109,94,252,.95), rgba(167,139,250,.80));
+      color:#fff;
+      font-weight: 950;
+      cursor:pointer;
+    }
+
+    .journalHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .journalTitle{ font-weight: 950; font-size: 14px; color: var(--text); }
+
+    .journalRight{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .filterSelect{
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 0 38px 0 10px;
+      outline: none;
+      max-width: 220px;
+      cursor: pointer;
+
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+
+      background-image: var(--selectArrow);
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 18px 18px;
+    }
+
+    .emptyBox{
+      margin-top:10px;
+      border:1px dashed var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.35;
+      background: rgba(255,255,255,.03);
+    }
+
+    .entry{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 10px;
+      position:relative;
+    }
+
+    .entryTop{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      align-items:start;
+      gap:10px;
+      font-size:12px;
+      color: var(--muted);
+    }
+
+    .entryBadge{
+      display:flex;
+      align-items:center;
+    }
+
+    .entryBadge .segEmoji{
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 18px;
+      line-height: 1;
+      flex: 0 0 32px;
+    }
+.entryTag{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:900;
+      color: var(--text);
+      min-width:0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-height: 28px;
+    }
+
+    .segEmoji{
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      flex: 0 0 22px;
+    }
+
+    .entryRight{
+      display:grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      align-items:center;
+      gap:8px;
+    }
+
+    .entryDate{
+      font-size:11px;
+      color: var(--muted);
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .progressPill{
+      padding: 5px 8px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      font-weight: 900;
+      font-size: 11px;
+      min-width: 56px;
+      text-align:center;
+      user-select:none;
+    }
+
+    .miniBtn{
+      width:32px;
+      height:32px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:transparent;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .pinBtn.pinned{
+      background: rgba(109,94,252,.14);
+      border-color: rgba(109,94,252,.24);
+    }
+
+    .entryText{
+      margin-top:8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    
+      white-space: pre-wrap;
+      tab-size: 4;
+}
+
+    .pop{
+      margin-top:10px;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.04);
+    }
+    .popTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-size:12px;
+      color: var(--muted);
+    }
+    .popVal{ font-weight: 950; color: var(--text); }
+
+    .rangeWrap{ margin-top:10px; }
+
+    input[type="range"]{
+      -webkit-appearance:none;
+      width:100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(11,18,32,.10);
+      outline:none;
+    }
+    [data-theme="dark"] input[type="range"]{
+      background: rgba(233,236,243,.12);
+    }
+
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 0 10px 22px rgba(2,6,23,.20);
+      cursor:pointer;
+    }
+    input[type="range"]::-moz-range-thumb{
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 0 10px 22px rgba(2,6,23,.20);
+      cursor:pointer;
+    }
+
+    .progressGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .pCard{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .pRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .pTitle{ font-weight:950; font-size:13px; color:var(--text); }
+    .pSub{ font-size:12px; color:var(--muted); }
+
+    canvas{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .noSelect{
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    
+    .medModal{
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+    .medTabs{
+      margin-top:10px;
+      display:flex;
+      gap:8px;
+      padding: 6px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+    }
+    .medTabBtn{
+      flex:1;
+      height: 40px;
+      border-radius: 14px;
+      border:1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 950;
+      cursor:pointer;
+    }
+    .medTabBtn.active{
+      color: var(--text);
+      border-color: rgba(109,94,252,.25);
+      background: linear-gradient(135deg, rgba(109,94,252,.20), rgba(167,139,250,.12));
+      box-shadow: 0 12px 34px rgba(109,94,252,.12);
+    }
+
+    .medGrid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .medField{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 10px;
+    }
+    .medFieldWide{ grid-column: 1 / -1; }
+    .medLabel{
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 900;
+      margin-bottom:8px;
+    }
+    .medSelect{
+      width:100%;
+      max-width:none;
+      height: 42px;
+      border-radius: 14px;
+      max-width: 240px;
+      margin: 0 auto;
+      display: block;
+    }
+    .medToggleRow{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .medToggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 900;
+      user-select:none;
+    }
+    .medToggle input{
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .medMini{ display:flex; flex-direction:column; gap:6px; }
+    .medMiniTitle{ font-weight: 950; font-size: 12px; color: var(--text); }
+    .medMiniText{ font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    .medStatsGrid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .medStatCard{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .medStatK{ font-size: 11px; color: var(--muted); font-weight: 900; }
+    .medStatV{ margin-top:4px; font-size: 16px; font-weight: 950; color: var(--text); }
+    .medStatS{ margin-top:2px; font-size: 11px; color: var(--muted); }
+
+    .medHistory{
+      margin-top:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .medHistoryTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .medHistoryTitle{ font-weight: 950; font-size: 13px; color: var(--text); }
+    .medHistoryRow{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .medHistoryRow:first-child{ border-top:none; padding-top:0; }
+    .medHistoryLeft{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .medHistoryMain{ font-weight: 950; font-size: 13px; color: var(--text); }
+    .medHistorySub{ font-size: 11px; color: var(--muted); }
+    .medHistoryRight{ display:flex; flex-direction:column; gap:2px; align-items:flex-end; }
+    .medBadge{
+      padding: 4px 8px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      font-weight: 950;
+      font-size: 11px;
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    .medRun{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .medRunTop{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      padding: 10px 0 2px;
+    }
+    .medRunTimer{
+      font-weight: 950;
+      font-size: 34px;
+      letter-spacing: .5px;
+      color: var(--text);
+    }
+    .medRunPhase{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 900;
+      text-align:center;
+    }
+
+    .medVisualWrap{
+      position:relative;
+      width:100%;
+      border-radius: 22px;
+      border:1px solid var(--border);
+      background:
+        radial-gradient(closest-side at 50% 42%, rgba(109,94,252,.18), transparent 62%),
+        radial-gradient(closest-side at 60% 60%, rgba(167,139,250,.12), transparent 70%),
+        rgba(255,255,255,.02);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    #medCanvas{
+      width:100%;
+      display:block;
+    }
+    .medVisualOverlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .medCue{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border:1px solid rgba(109,94,252,.25);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+      font-weight: 950;
+      color: var(--text);
+      letter-spacing:.2px;
+    }
+    [data-theme="dark"] .medCue{
+      background: rgba(7,10,26,.46);
+    }
+
+    .medControls{
+      display:flex;
+      gap:10px;
+    }
+    .medMicroHint{
+      font-size: 12px;
+      color: var(--muted);
+      text-align:center;
+      line-height:1.35;
+    }
+
+    .medDone{
+      margin-top:12px;
+    }
+    .medDoneCard{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .medDoneTitle{
+      font-weight: 950;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .medDoneSub{
+      margin-top:6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .medDoneGrid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .medDoneStat{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 18px;
+      padding: 10px 12px;
+    }
+    .medDoneK{ font-size:11px; color:var(--muted); font-weight:900; }
+    .medDoneV{ margin-top:4px; font-size:15px; color:var(--text); font-weight:950; }
+
+    @media (max-width: 420px){
+      .medGrid{ grid-template-columns: 1fr; }
+      .medStatsGrid{ grid-template-columns: 1fr 1fr; }
+      .medRunTimer{ font-size: 32px; }
+    }
+
+
+    @media (max-width: 420px){
+      .h-title{ font-size: 17px; }
+      .h-sub{ font-size: 11px; }
+      .metric .v{ font-size: 15px; }
+      .chip{ font-size: 11px; min-height: 34px; padding: 7px 11px; gap: 6px; }
+      .chip .e{ font-size: 15px; }
+      .entryText{ font-size: 13px; line-height: 1.35; }
+      .modal{ border-radius: 22px; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .secondaryBtn{ height: 42px; }
+      .primaryBtn{ height: 50px; }
+      .filterSelect{ max-width: 160px; }
+      .tinyBtn{ height: 36px; }
+    }
+
+    #progressModal {
+      max-height: min(560px, calc(var(--vh, 1vh) * 100 - 120px));
+    }
+
+    .desktopBlock{
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .desktopBlock.show{ display: flex; }
+    .desktopBlockInner{ max-width: 340px; text-align: center; }
+    .desktopBlockIcon{ font-size: 48px; margin-bottom: 16px; opacity: .9; }
+    .desktopBlockTitle{ font-weight: 950; font-size: 20px; color: var(--text); margin: 0 0 12px; letter-spacing: .02em; }
+    .desktopBlockText{ font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
+  </style>
+</head>
+
+<body>
+  <div class="desktopBlock" id="desktopBlock" aria-hidden="false">
+    <div class="desktopBlockInner">
+      <div class="desktopBlockIcon">📱</div>
+      <h2 class="desktopBlockTitle">Только для смартфонов</h2>
+      <p class="desktopBlockText">Это приложение создано для использования на мобильных устройствах. Откройте его на телефоне или планшете — так будет удобнее.</p>
+    </div>
+  </div>
+
+  <div class="app" id="appRoot">
+    <div class="top">
+      <div class="header">
+        <div class="brand">
+          <div class="h-title">@mind</div>
+          <div class="h-sub">Не накручивай, а вращай</div>
+        </div>
+        <button class="iconBtn noSelect" id="themeBtn" aria-label="Тема" title="Тема">🌓</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k">Серия дней</div>
+          <div class="v" id="mStreak">0 🔥</div>
+        </div>
+        <div class="metric">
+          <div class="k">Сегодня</div>
+          <div class="v" id="mToday">0 📝</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="sphereSection">
+        <div class="sphereWrap" id="sphereWrap">
+          <div class="sphereHint" id="sphereHint" aria-hidden="true">
+            <span class="sphereHintInner">Проведи пальцем, чтобы вращать</span>
+          </div>
+          <div class="softGlow"></div>
+          <div class="sphere" id="sphere"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottomBar" id="bottomBar">
+      <div class="bottomStack">
+        <!-- порядок: Открыть дневник сверху -->
+        <button class="primaryBtn noSelect" id="openJournalBtn">
+          <span style="font-size:18px">📓</span>
+          <span>Открыть дневник</span>
+        </button>
+
+        <button class="secondaryBtn noSelect" id="openAffBtn">
+          <span style="font-size:16px">📚</span>
+          <span>Библиотека аффирмаций</span>
+        </button>
+
+        <button class="tinyBtn noSelect" id="openProgressBtn">
+          <span style="font-size:15px">📊</span>
+          <span>Прогресс</span>
+        </button>
+
+        <button class="tinyBtn noSelect" id="openMedBtn">
+          <span style="font-size:15px">🧘</span>
+          <span>Медитация</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modalBg" id="entryModalBg">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="modalTitle" id="entryTitle">📝 Запись</div>
+        <button class="iconBtn noSelect" id="entryClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modalHint" id="entryHint"></div>
+
+      <div class="editor" id="editor" contenteditable="true"
+        data-placeholder="Пиши как в личный дневник. Здесь можно быть настоящим."></div>
+
+      <button class="saveBtn noSelect" id="saveEntryBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <div class="modalBg" id="journalModalBg">
+    <div class="modal scrollable" id="journalModal" role="dialog" aria-modal="true">
+      <div class="journalHeader">
+        <div class="journalTitle">📓 Дневник</div>
+
+        <div class="journalRight">
+          <select class="filterSelect" id="journalFilter" aria-label="Фильтр записей">
+            <option value="">Все записи</option>
+          </select>
+
+          <button class="iconBtn noSelect" id="journalClose" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+
+      <div id="journalBody"></div>
+    </div>
+  </div>
+
+  <div class="modalBg" id="progressModalBg">
+    <div class="modal" id="progressModal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="modalTitle">📊 Прогресс</div>
+        <button class="iconBtn noSelect" id="progressClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modalHint">Считается из среднего % по всем записям дневника.</div>
+
+      <div class="progressGrid">
+        <div class="pCard">
+          <div class="pRow">
+            <div>
+              <div class="pTitle">Общий прогресс</div>
+              <div class="pSub" id="pMeta">0 записей</div>
+            </div>
+            <div class="pTitle" id="pTotal">0%</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <canvas id="donutCanvas" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modalBg" id="medModalBg">
+    <div class="modal medModal" id="medModal" role="dialog" aria-modal="true">
+      <div class="modalTop">
+        <div class="modalTitle">🧘 Медитация</div>
+        <button class="iconBtn noSelect" id="medClose" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="medTabs">
+        <button class="medTabBtn noSelect active" data-tab="start">Старт</button>
+        <button class="medTabBtn noSelect" data-tab="stats">Статистика</button>
+      </div>
+
+      <div class="medTab" id="medTabStart">
+        <div class="modalHint" style="margin-top:8px">
+          Быстрая сессия, дыхание и фокус. Всё сохраняется — сможешь видеть прогресс по неделям.
+        </div>
+
+        <div class="medGrid">
+          <div class="medField">
+            <div class="medLabel">Время</div>
+            <select class="filterSelect medSelect" id="medDuration" aria-label="Длительность медитации">
+              <option value="180">3 минуты</option>
+              <option value="300" selected>5 минут</option>
+              <option value="480">8 минут</option>
+              <option value="600">10 минут</option>
+              <option value="900">15 минут</option>
+              <option value="1200">20 минут</option>
+            </select>
+          </div>
+
+          <div class="medField">
+            <div class="medLabel">Стиль</div>
+            <select class="filterSelect medSelect" id="medStyle" aria-label="Стиль медитации">
+              <option value="breath_44">Классика (вдох/выдох)</option>
+              <option value="box_4444">Пранаяма (вдох/задержка/выдох/задержка)</option>
+              <option value="silent">Свободная (таймер)</option>
+            </select>
+          </div>
+<div class="medField medFieldWide">
+            <div class="medMini">
+              <div class="medMiniTitle">Подсказка</div>
+              <div class="medMiniText" id="medPreviewHint">Сядь удобно. Расслабь плечи. Дыши спокойно.</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="primaryBtn noSelect" id="medStartBtn" style="margin-top:12px">
+          <span style="font-size:18px">▶️</span>
+          <span>Начать медитацию</span>
+        </button>
+      </div>
+
+      <div class="medTab" id="medTabStats" style="display:none;">
+        <div class="modalHint" style="margin-top:8px">
+          Неделя считается с понедельника. Сессии сохраняются.
+        </div>
+
+        <div class="medStatsGrid" id="medStatsGrid"></div>
+
+        <div class="medHistory">
+          <div class="medHistoryTop">
+            <div class="medHistoryTitle">Последние сессии</div>
+            <button class="secondaryBtn noSelect" id="medClearBtn" style="height:42px; border-radius:16px; width:auto; padding:0 14px;">
+              Очистить
+            </button>
+          </div>
+          <div id="medHistoryBody"></div>
+        </div>
+      </div>
+
+      <div class="medRun" id="medRun" style="display:none;">
+        <div class="medRunTop">
+          <div class="medRunTimer" id="medTimer">05:00</div>
+          <div class="medRunPhase" id="medPhase">Подготовка…</div>
+        </div>
+
+        <div class="medVisualWrap">
+          <canvas id="medCanvas" height="360"></canvas>
+          <div class="medVisualOverlay">
+            <div class="medCue" id="medCue">Вдох</div>
+          </div>
+        </div>
+
+        <div class="medControls">
+          <button class="secondaryBtn noSelect" id="medPauseBtn" style="flex:1">
+            ⏸ Пауза
+          </button>
+          <button class="tinyBtn noSelect" id="medStopBtn" style="flex:1">
+            ⏹ Закончить
+          </button>
+        </div>
+
+        <div class="medMicroHint" id="medMicroHint">Мягко возвращай внимание к дыханию.</div>
+      </div>
+
+      <div class="medDone" id="medDone" style="display:none;">
+        <div class="medDoneCard">
+          <div class="medDoneTitle">Готово ✅</div>
+          <div class="medDoneSub" id="medDoneSub">5 минут. Отличная работа.</div>
+
+          <div class="medDoneGrid" id="medDoneGrid"></div>
+
+          <button class="primaryBtn noSelect" id="medDoneBtn" style="margin-top:12px">
+            <span style="font-size:18px">✨</span>
+            <span>Вернуться</span>
+          </button>
+
+          <button class="secondaryBtn noSelect" id="medDoneToStatsBtn" style="margin-top:8px">
+            <span style="font-size:16px">📈</span>
+            <span>Открыть статистику</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modalBg" id="affModalBg">
+    <div class="modal scrollable" id="affModal" role="dialog" aria-modal="true">
+      <div class="journalHeader">
+        <div class="journalTitle">📚 Библиотека аффирмаций</div>
+        <button class="iconBtn noSelect" id="affClose" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="modalHint">Добавляй фразы, которые хочешь повторять.</div>
+
+      <div class="affTopRow" style="display:flex; gap:10px; margin-top:10px;">
+        <textarea class="affInput" id="affInput" rows="2"
+          style="flex:1;min-height:44px;max-height:120px;border:1px solid var(--border);border-radius:16px;padding:10px 12px;background:transparent;color:var(--text);font-size:14px;line-height:1.35;outline:none;resize:none;"
+          placeholder="Например: Я выбираю действовать спокойно и уверенно."></textarea>
+        <button class="affAddBtn noSelect" id="affAddBtn"
+          style="width:52px;height:52px;border-radius:16px;border:1px solid rgba(109,94,252,.25);background:linear-gradient(135deg, rgba(109,94,252,.95), rgba(167,139,250,.80));color:#fff;font-weight:950;cursor:pointer;box-shadow:var(--shadow2);display:flex;align-items:center;justify-content:center;user-select:none;"
+          title="Добавить">＋</button>
+      </div>
+
+      <div id="affBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const segments = [
+      { id: 1,  name: "Мысли",           emoji: "💭" },
+      { id: 2,  name: "Чувства",         emoji: "😔" },
+      { id: 3,  name: "Самооценка",      emoji: "✨" },
+      { id: 4,  name: "Мышление",        emoji: "🧠" },
+      { id: 5,  name: "Тревога",         emoji: "🌙" },
+      { id: 6,  name: "Мотивация",       emoji: "🔥" },
+      { id: 7,  name: "Рост",            emoji: "🦋" },
+      { id: 8,  name: "Интуиция",        emoji: "🧿" },
+      { id: 9,  name: "Страхи",          emoji: "💔" },
+      { id: 10, name: "Любовь к себе",   emoji: "💖" },
+      { id: 11, name: "Энергия",         emoji: "🛌" },
+      { id: 12, name: "Мечта",           emoji: "💼" },
+      { id: 13, name: "Деньги",          emoji: "💸" },
+      { id: 14, name: "Благодарность",   emoji: "🌸" },
+      { id: 15, name: "Ясность",         emoji: "🧩" },
+      { id: 16, name: "Эмоции",          emoji: "🌊" },
+      { id: 17, name: "Видение",         emoji: "🔮" },
+      { id: 18, name: "Спокойствие",     emoji: "🕊" },
+      { id: 19, name: "Сила",            emoji: "⚡️" },
+      { id: 20, name: "Свободный текст", emoji: "📝" },
+    ];
+
+    const hintsBySegment = {};
+
+    const LS = {
+      theme: "mind_theme",
+      entries: "mind_entries_v4",
+      streak: "mind_streak_v1",
+      affs: "mind_affs_v1",
+      meds: "mind_meds_v1"
+    };
+
+    function loadJSON(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        if(!raw) return fallback;
+        return JSON.parse(raw);
+      }catch{
+        return fallback;
+      }
+    }
+    function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+    function nowMs(){ return Date.now(); }
+    function nowISO(){ return new Date().toISOString(); }
+    function dayKeyFromMs(ms){ return new Date(ms).toISOString().slice(0,10); }
+    function dayKeyFromISO(iso){ return new Date(iso).toISOString().slice(0,10); }
+
+    function progressColor(percent){
+      const p = Math.max(0, Math.min(100, percent));
+      const hue = 0 + (120 * (p / 100));
+      return `hsl(${hue} 85% 45%)`;
+    }
+    function setRangeGradient(rangeEl, percent){
+      const c = progressColor(percent);
+      const neutralLight = "rgba(11,18,32,.12)";
+      const neutralDark  = "rgba(233,236,243,.14)";
+      const neutral = (document.body.dataset.theme === "dark") ? neutralDark : neutralLight;
+      rangeEl.style.background =
+        `linear-gradient(90deg, ${c} 0%, ${c} ${percent}%, ${neutral} ${percent}%, ${neutral} 100%)`;
+    }
+
+    let entries = loadJSON(LS.entries, []).map(e => ({
+      ...e,
+      pinned: !!e.pinned,
+      progress: typeof e.progress === "number" ? e.progress : 0,
+    }));
+
+    let streakState = loadJSON(LS.streak, null);
+    if(!streakState || typeof streakState !== "object"){
+      streakState = { streak: 0, lastActiveAt: 0, lastActiveDay: "" };
+      saveJSON(LS.streak, streakState);
+    }
+
+    let affs = loadJSON(LS.affs, []).map(a => ({ ...a, pinned: !!a.pinned }));
+
+
+    let medSessions = loadJSON(LS.meds, []).map(s => ({
+      ...s,
+      completed: !!s.completed,
+      targetSec: Number(s.targetSec || 0),
+      actualSec: Number(s.actualSec || 0),
+      startedAt: s.startedAt || "",
+      endedAt: s.endedAt || "",
+      style: s.style || "silent",
+    }));
+
+    let activeSegment = null;
+
+    let isDragging = false;
+    let dragPointerId = null;
+    let sphereHintEverDismissed = false;
+
+    let R = [ 1,0,0,  0,1,0,  0,0,1 ];
+
+    let inertAxis = [0,1,0];     // ось
+    let inertSpeed = 0.0026;     // стартовая скорость ощутимее
+    const inertFriction = 0.965; // более мягкое затухание
+    const inertMin = 0.000015;   // дольше докручивается
+
+    let lastMoveT = 0;
+    let lastV = null;
+
+    let sphereScale = 1.0;
+
+    let openProgressForId = null;
+    let journalFilterSegId = "";
+        let modalOpenCount = 0;
+    let scrollLockY = 0;
+
+    function setBodyScrollLock(locked){
+      if(locked){
+        scrollLockY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add("modal-open");
+        document.body.classList.add("modal-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${scrollLockY}px`;
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+        document.body.style.overflow = "hidden";
+        return;
+      }
+
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      window.scrollTo(0, scrollLockY);
+    }
+
+    function setModalOpenState(isOpen){
+      if(isOpen){
+        modalOpenCount += 1;
+        if(modalOpenCount === 1){
+          setBodyScrollLock(true);
+          document.body.classList.add("modal-open");
+        }
+        return;
+      }
+
+      modalOpenCount = Math.max(0, modalOpenCount - 1);
+      if(modalOpenCount === 0){
+        setBodyScrollLock(false);
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    const themeBtn = document.getElementById("themeBtn");
+    const mStreak = document.getElementById("mStreak");
+    const mToday  = document.getElementById("mToday");
+
+    const sphereWrap = document.getElementById("sphereWrap");
+    const sphereEl   = document.getElementById("sphere");
+    const sphereHint = document.getElementById("sphereHint");
+
+    const bottomBar = document.getElementById("bottomBar");
+
+    const entryModalBg = document.getElementById("entryModalBg");
+    const entryTitle   = document.getElementById("entryTitle");
+    const entryHint    = document.getElementById("entryHint");
+    const entryClose   = document.getElementById("entryClose");
+    const editor       = document.getElementById("editor");
+    const saveEntryBtn = document.getElementById("saveEntryBtn");
+
+function insertTextAtCursor(text){
+  const sel = window.getSelection?.();
+  if(!sel || !sel.rangeCount) return;
+  const range = sel.getRangeAt(0);
+  range.deleteContents();
+  const node = document.createTextNode(text);
+  range.insertNode(node);
+  range.setStartAfter(node);
+  range.collapse(true);
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+editor.addEventListener("keydown", (e) => {
+  if(e.key === "Tab"){
+    e.preventDefault();
+    insertTextAtCursor("\t");
+  }
+});
+
+
+    const journalModalBg = document.getElementById("journalModalBg");
+    const journalModal   = document.getElementById("journalModal");
+    const journalClose   = document.getElementById("journalClose");
+    const journalBody    = document.getElementById("journalBody");
+    const openJournalBtn = document.getElementById("openJournalBtn");
+    const journalFilter  = document.getElementById("journalFilter");
+
+    const openAffBtn = document.getElementById("openAffBtn");
+    const affModalBg = document.getElementById("affModalBg");
+    const affClose   = document.getElementById("affClose");
+    const affBody    = document.getElementById("affBody");
+    const affInput   = document.getElementById("affInput");
+    const affAddBtn  = document.getElementById("affAddBtn");
+
+    const openProgressBtn = document.getElementById("openProgressBtn");
+    const progressModalBg = document.getElementById("progressModalBg");
+    const progressClose   = document.getElementById("progressClose");
+    const pTotal          = document.getElementById("pTotal");
+    const pMeta           = document.getElementById("pMeta");
+    const donutCanvas     = document.getElementById("donutCanvas");
+
+    const openMedBtn   = document.getElementById("openMedBtn");
+    const medModalBg   = document.getElementById("medModalBg");
+    const medModal     = document.getElementById("medModal");
+    const medClose     = document.getElementById("medClose");
+
+    const medTabBtns   = Array.from(document.querySelectorAll('.medTabBtn'));
+    const medTabStart  = document.getElementById("medTabStart");
+    const medTabStats  = document.getElementById("medTabStats");
+
+    const medDuration  = document.getElementById("medDuration");
+    const medStyle     = document.getElementById("medStyle");
+    const medPreviewHint = document.getElementById("medPreviewHint");
+
+    const medStartBtn  = document.getElementById("medStartBtn");
+    const medRun       = document.getElementById("medRun");
+    const medTimer     = document.getElementById("medTimer");
+    const medPhase     = document.getElementById("medPhase");
+    const medCue       = document.getElementById("medCue");
+    const medCanvas    = document.getElementById("medCanvas");
+    const medPauseBtn  = document.getElementById("medPauseBtn");
+    const medStopBtn   = document.getElementById("medStopBtn");
+    const medMicroHint = document.getElementById("medMicroHint");
+
+    const medDone      = document.getElementById("medDone");
+    const medDoneSub   = document.getElementById("medDoneSub");
+    const medDoneGrid  = document.getElementById("medDoneGrid");
+    const medDoneBtn   = document.getElementById("medDoneBtn");
+    const medDoneToStatsBtn = document.getElementById("medDoneToStatsBtn");
+
+    const medStatsGrid = document.getElementById("medStatsGrid");
+    const medHistoryBody = document.getElementById("medHistoryBody");
+    const medClearBtn  = document.getElementById("medClearBtn");
+
+
+    function initTheme(){
+      const t = localStorage.getItem(LS.theme);
+      document.body.dataset.theme = (t === "dark") ? "dark" : "light";
+    }
+    function toggleTheme(){
+      const cur = document.body.dataset.theme === "dark" ? "dark" : "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.body.dataset.theme = next;
+      localStorage.setItem(LS.theme, next);
+
+      const openRange = document.querySelector('input[type="range"][data-open="1"]');
+      if(openRange){
+        setRangeGradient(openRange, Number(openRange.value));
+      }
+
+      if(progressModalBg.classList.contains("show")){
+        requestAnimationFrame(() => renderProgressModal());
+      }
+    }
+
+    function setVh(){
+      document.documentElement.style.setProperty("--vh", (window.innerHeight * 0.01) + "px");
+    }
+
+    function updateBottomBarHeight(){
+      if(!bottomBar) return;
+      const rect = bottomBar.getBoundingClientRect();
+      const h = Math.max(68, Math.round(rect.height) + 2);
+      document.documentElement.style.setProperty("--bottomBarH", h + "px");
+    }
+
+    function normalizeStreakOnBoot(){
+      const now = nowMs();
+      const last = Number(streakState.lastActiveAt || 0);
+      if(!last) return;
+
+      const diff = now - last;
+      const dayNow = dayKeyFromMs(now);
+      if(diff > 24 * 60 * 60 * 1000){
+        streakState.streak = 0;
+        streakState.lastActiveDay = dayNow;
+        saveJSON(LS.streak, streakState);
+      }
+    }
+
+    function registerActivityForStreak(){
+      const now = nowMs();
+      const dayNow = dayKeyFromMs(now);
+
+      if(streakState.lastActiveAt && (now - streakState.lastActiveAt) > 24*60*60*1000){
+        streakState.streak = 0;
+      }
+      if(streakState.lastActiveDay !== dayNow){
+        streakState.streak = (Number(streakState.streak) || 0) + 1;
+        streakState.lastActiveDay = dayNow;
+      }
+      streakState.lastActiveAt = now;
+      saveJSON(LS.streak, streakState);
+    }
+
+    function computeMetrics(){
+      const today = dayKeyFromMs(nowMs());
+      const todayCount = entries.filter(e => dayKeyFromISO(e.createdAt) === today).length;
+      const streak = Number(streakState.streak || 0);
+      return { streak, todayCount };
+    }
+    function renderMetrics(){
+      const m = computeMetrics();
+      mStreak.textContent = `${m.streak} 🔥`;
+      mToday.textContent  = `${m.todayCount} 📝`;
+    }
+
+    const nodes = [];
+
+    function buildSphere(){
+      sphereEl.innerHTML = "";
+      nodes.length = 0;
+
+      for(let i=0;i<segments.length;i++){
+        const seg = segments[i];
+        const node = document.createElement("div");
+        node.className = "node";
+
+        const chip = document.createElement("div");
+        chip.className = "chip noSelect";
+        chip.innerHTML = `<span class="e">${seg.emoji}</span><span>${seg.name}</span>`;
+        chip.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openEntry(seg);
+        });
+
+        node.appendChild(chip);
+        sphereEl.appendChild(node);
+        nodes.push({ node, chip, seg });
+      }
+
+      fillJournalFilterOptions();
+      requestSphereLayout();
+    }
+
+    function fillJournalFilterOptions(){
+      journalFilter.innerHTML = `<option value="">Все записи</option>`;
+      for(const s of segments){
+        const opt = document.createElement("option");
+        opt.value = String(s.id);
+        opt.textContent = `${s.emoji} ${s.name}`;
+        journalFilter.appendChild(opt);
+      }
+      journalFilter.value = journalFilterSegId;
+    }
+
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+    function dot(a,b){ return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+    function cross(a,b){
+      return [
+        a[1]*b[2] - a[2]*b[1],
+        a[2]*b[0] - a[0]*b[2],
+        a[0]*b[1] - a[1]*b[0]
+      ];
+    }
+    function norm(v){ return Math.sqrt(dot(v,v)); }
+    function normalize(v){
+      const n = norm(v);
+      if(!n) return [0,0,0];
+      return [v[0]/n, v[1]/n, v[2]/n];
+    }
+
+    function matMul(A,B){
+      return [
+        A[0]*B[0] + A[1]*B[3] + A[2]*B[6],
+        A[0]*B[1] + A[1]*B[4] + A[2]*B[7],
+        A[0]*B[2] + A[1]*B[5] + A[2]*B[8],
+
+        A[3]*B[0] + A[4]*B[3] + A[5]*B[6],
+        A[3]*B[1] + A[4]*B[4] + A[5]*B[7],
+        A[3]*B[2] + A[4]*B[5] + A[5]*B[8],
+
+        A[6]*B[0] + A[7]*B[3] + A[8]*B[6],
+        A[6]*B[1] + A[7]*B[4] + A[8]*B[7],
+        A[6]*B[2] + A[7]*B[5] + A[8]*B[8],
+      ];
+    }
+
+    function matVec(M,v){
+      return [
+        M[0]*v[0] + M[1]*v[1] + M[2]*v[2],
+        M[3]*v[0] + M[4]*v[1] + M[5]*v[2],
+        M[6]*v[0] + M[7]*v[1] + M[8]*v[2],
+      ];
+    }
+
+    function rotFromAxisAngle(axis, angle){
+      const a = normalize(axis);
+      const x=a[0], y=a[1], z=a[2];
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      const t = 1 - c;
+      return [
+        t*x*x + c,     t*x*y - s*z,   t*x*z + s*y,
+        t*x*y + s*z,   t*y*y + c,     t*y*z - s*x,
+        t*x*z - s*y,   t*y*z + s*x,   t*z*z + c
+      ];
+    }
+
+    function projectToTrackball(clientX, clientY){
+      const rect = sphereWrap.getBoundingClientRect();
+      const cx = rect.left + rect.width  / 2;
+      const cy = rect.top  + rect.height / 2;
+      const r  = Math.min(rect.width, rect.height) / 2;
+
+      let x = (clientX - cx) / r;
+      let y = (clientY - cy) / r; 
+      const d2 = x*x + y*y;
+
+      if(d2 <= 1){
+        const z = Math.sqrt(1 - d2);
+        return [x,y,z];
+      } else {
+        const inv = 1 / Math.sqrt(d2);
+        x *= inv; y *= inv;
+        return [x,y,0];
+      }
+    }
+
+    function layoutSphere(){
+      const rect = sphereWrap.getBoundingClientRect();
+      const radius = Math.min(rect.width, rect.height) * 0.36;
+      const len = nodes.length || 1;
+
+      const scaleMul = sphereScale;
+      
+      for(let i=0;i<len;i++){
+        const item = nodes[i];
+
+        const phi = Math.acos(-1 + (2*i)/len);
+        const theta = Math.sqrt(len * Math.PI) * phi;
+
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+        const cosTheta = Math.cos(theta);
+        const sinTheta = Math.sin(theta);
+        const base = [
+          sinPhi * cosTheta,
+          sinPhi * sinTheta,
+          cosPhi,
+        ];
+
+        const v = matVec(R, base);
+
+        const x1 = v[0] * radius;
+        const y1 = v[1] * radius;
+        const z2 = v[2] * radius;
+
+        const depth = (z2 + radius) / (2*radius);
+        const scale = 0.50 + depth * 0.42;
+        const opacity = 0.34 + depth * 0.66;
+        const finalScale = scale * scaleMul;
+
+        item.node.style.transform = `translate3d(calc(-50% + ${x1}px), calc(-50% + ${y1}px), 0)`;
+        item.node.style.zIndex = String(Math.floor(scale * 1000));
+
+        item.chip.style.transform = `translateZ(0) scale(${finalScale.toFixed(4)})`;
+        item.chip.style.opacity = opacity.toFixed(3);
+      }
+    }
+
+    function showSphereHint(){
+      if(sphereHintEverDismissed || !sphereHint) return;
+      sphereHint.classList.remove("hidden");
+      sphereHint.classList.add("visible");
+    }
+    function hideSphereHint(){
+      if(!sphereHint) return;
+      sphereHintEverDismissed = true;
+      sphereHint.classList.add("hidden");
+      sphereHint.classList.remove("visible");
+    }
+
+    function onDragStart(e){
+      isDragging = true;
+      dragPointerId = e.pointerId;
+      lastMoveT = performance.now();
+      lastV = projectToTrackball(e.clientX, e.clientY);
+      hideSphereHint();
+
+      inertSpeed = 0;
+      inertAxis = [0,1,0];
+      stopSphereInertia();
+    }
+
+    function onDragMove(e){
+      if(!isDragging) return;
+      if(dragPointerId !== e.pointerId) return;
+
+      const v1 = projectToTrackball(e.clientX, e.clientY);
+      const v0 = lastV || v1;
+
+      const axis = cross(v0, v1);
+      const axisN = norm(axis);
+
+      if(axisN > 1e-6){
+        const d = clamp(dot(v0, v1), -1, 1);
+        const angle = Math.acos(d);
+
+        const k = 1.0;
+        const rot = rotFromAxisAngle(axis, angle * k);
+        
+        R = matMul(rot, R);
+
+
+        const t = performance.now();
+        const dt = Math.max(8, t - lastMoveT); // ms
+        lastMoveT = t;
+        
+        const currentAxis = normalize(axis);
+        const currentSpeed = clamp((angle / (dt / 16.67)) * 1.35, 0, 0.12);
+
+        if(inertSpeed > 0){
+          inertAxis = normalize([
+            inertAxis[0] * 0.55 + currentAxis[0] * 0.45,
+            inertAxis[1] * 0.55 + currentAxis[1] * 0.45,
+            inertAxis[2] * 0.55 + currentAxis[2] * 0.45
+          ]);
+          inertSpeed = inertSpeed * 0.45 + currentSpeed * 0.55;
+        } else {
+          inertAxis = currentAxis;
+          inertSpeed = currentSpeed;
+        }
+
+      }
+      
+      lastV = v1;
+      requestSphereLayout();
+    }
+    
+    let layoutSphereRaf = null;
+
+    function requestSphereLayout(){
+      if(layoutSphereRaf) return;
+      layoutSphereRaf = requestAnimationFrame(() => {
+        layoutSphere();
+        layoutSphereRaf = null;
+      });
+    }
+
+    function startSphereInertia(){
+      if(sphereAnimRaf || isDragging || inertSpeed <= inertMin) return;
+      sphereAnimRaf = requestAnimationFrame(animateSphereInertia);
+    }
+
+    function stopSphereInertia(){
+      if(!sphereAnimRaf) return;
+      cancelAnimationFrame(sphereAnimRaf);
+      sphereAnimRaf = 0;
+    }
+
+    function onDragEnd(e){
+      if(dragPointerId !== e.pointerId) return;
+      isDragging = false;
+      dragPointerId = null;
+      lastV = null;
+      startSphereInertia();
+    }
+    
+    function animateSphereInertia(){
+      sphereAnimRaf = 0;
+      if(isDragging) return;
+      
+      if(inertSpeed > inertMin){
+        const rot = rotFromAxisAngle(inertAxis, inertSpeed);
+        R = matMul(rot, R);
+        
+        inertSpeed *= inertFriction;
+
+        inertAxis = normalize(inertAxis);
+        
+        requestSphereLayout();
+        sphereAnimRaf = requestAnimationFrame(animateSphereInertia);
+      } else 
+        inertSpeed = 0;
+    }
+    
+
+
+    sphereWrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      sphereScale += e.deltaY * -0.001;
+      sphereScale = Math.min(Math.max(0.6, sphereScale), 1.5);
+      requestSphereLayout();
+    }, { passive:false });
+
+    sphereWrap.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      sphereWrap.setPointerCapture?.(e.pointerId);
+      onDragStart(e);
+    }, { passive:false });
+
+    sphereWrap.addEventListener("pointermove", (e) => {
+      if(!isDragging) return;
+      e.preventDefault();
+      onDragMove(e);
+    }, { passive:false });
+
+    sphereWrap.addEventListener("pointerup", (e) => {
+      onDragEnd(e);
+    }, { passive:false });
+
+    sphereWrap.addEventListener("pointercancel", (e) => {
+      onDragEnd(e);
+    }, { passive:false });
+
+    function pickHint(segId){
+      return "Запиши одну мысль коротко и честно.";
+    }
+
+    function openEntry(seg){
+      activeSegment = seg;
+      entryTitle.textContent = `${seg.emoji} ${seg.name}`;
+      entryHint.textContent = pickHint(seg.id);
+      editor.textContent = "";
+      if(!entryModalBg.classList.contains("show")) setModalOpenState(true);
+      entryModalBg.classList.add("show");
+      setTimeout(() => editor.focus(), 0);
+    }
+
+    function closeEntry(){
+      if(entryModalBg.classList.contains("show")) setModalOpenState(false);
+      entryModalBg.classList.remove("show");
+      activeSegment = null;
+      editor.textContent = "";
+      setTimeout(() => { setVh(); updateBottomBarHeight(); }, 50);
+    }
+
+    function getEditorText(el){
+      let out = "";
+      const blockTags = ["div", "p", "li", "h1", "h2", "h3"];
+      function walk(node, afterBlock){
+        if(!node) return;
+        if(node.nodeType === Node.TEXT_NODE){
+          out += node.textContent;
+          return;
+        }
+        if(node.nodeType !== Node.ELEMENT_NODE) return;
+        const tag = node.tagName ? node.tagName.toLowerCase() : "";
+        if(tag === "br"){
+          out += "\n";
+          return;
+        }
+        if(blockTags.includes(tag)){
+          if(afterBlock && out.length > 0 && !out.endsWith("\n")) out += "\n";
+          for(let i = 0; i < node.childNodes.length; i++){
+            walk(node.childNodes[i], i > 0);
+          }
+          if(!out.endsWith("\n")) out += "\n";
+          return;
+        }
+        for(let i = 0; i < node.childNodes.length; i++){
+          walk(node.childNodes[i], false);
+        }
+      }
+      for(let i = 0; i < el.childNodes.length; i++){
+        walk(el.childNodes[i], i > 0);
+      }
+      return out;
+    }
+
+    function escapeHtmlToParagraphs(text){
+      const safe = text
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+      return safe.split("\n").map(line => line ? line : "&nbsp;").join("<br>");
+    }
+
+    function saveEntry(){
+      if(!activeSegment) return;
+      const text = (getEditorText(editor) || "").trim();
+      if(!text) return;
+
+      const entry = {
+        id: crypto.randomUUID(),
+        segmentId: activeSegment.id,
+        segmentName: activeSegment.name,
+        segmentEmoji: activeSegment.emoji,
+        html: escapeHtmlToParagraphs(text),
+        createdAt: nowISO(),
+        pinned: false,
+        progress: 0
+      };
+
+      entries.push(entry);
+      saveJSON(LS.entries, entries);
+
+      registerActivityForStreak();
+      renderMetrics();
+      closeEntry();
+    }
+
+    function openJournal(){
+      openProgressForId = null;
+      renderJournal();
+      if(!journalModalBg.classList.contains("show")) setModalOpenState(true);
+      journalModalBg.classList.add("show");
+    }
+    function closeJournal(){
+      let journalScrollBeforeProgress = 0;
+      if(journalModalBg.classList.contains("show")) setModalOpenState(false);
+      journalModalBg.classList.remove("show");
+      openProgressForId = null;
+      journalScrollBeforeProgress = 0;
+      setTimeout(setVh, 50);
+      setTimeout(() => { setVh(); updateBottomBarHeight(); }, 50);
+    }
+
+    function togglePin(entryId){
+      const idx = entries.findIndex(e => e.id === entryId);
+      if(idx === -1) return;
+      entries[idx].pinned = !entries[idx].pinned;
+      saveJSON(LS.entries, entries);
+      renderJournal();
+    }
+
+    function toggleProgressMenu(entryId){
+      const wasOpen = openProgressForId;
+      const next = (wasOpen === entryId) ? null : entryId;
+
+      if(!wasOpen && next){
+        journalScrollBeforeProgress = journalModal.scrollTop;
+      }
+
+      openProgressForId = next;
+      renderJournal();
+
+      if(openProgressForId){
+        requestAnimationFrame(() => {
+          const entryEl = journalBody.querySelector(`[data-id="${openProgressForId}"]`);
+          if(!entryEl) return;
+          ensureEntryPopoverVisible(journalModal, entryEl);
+        });
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        journalModal.scrollTop = journalScrollBeforeProgress;
+      });
+    }
+
+    function ensureEntryPopoverVisible(modalEl, entryEl){
+      const pop = entryEl.querySelector(".pop");
+      if(!pop || pop.style.display === "none") return;
+
+      const mRect = modalEl.getBoundingClientRect();
+      const pRect = pop.getBoundingClientRect();
+
+      const topSafe = mRect.top + 72;
+      const bottomSafe = mRect.bottom - 24;
+
+      if(pRect.bottom > bottomSafe){
+        const delta = pRect.bottom - bottomSafe + 8;
+        modalEl.scrollTop += delta;
+      } else if(pRect.top < topSafe){
+        const delta = topSafe - pRect.top + 8;
+        modalEl.scrollTop -= delta;
+      }
+    }
+
+    function setProgress(entryId, value){
+      const idx = entries.findIndex(e => e.id === entryId);
+      if(idx === -1) return;
+      entries[idx].progress = value;
+      saveJSON(LS.entries, entries);
+      renderJournal();
+    }
+
+    function deleteEntry(entryId){
+      const ok = confirm("Удалить запись? Это действие нельзя отменить.");
+      if(!ok) return;
+      entries = entries.filter(e => e.id !== entryId);
+      saveJSON(LS.entries, entries);
+      renderMetrics();
+      renderJournal();
+    }
+
+    function renderJournal(){
+      journalBody.innerHTML = "";
+
+      const filterId = journalFilterSegId ? Number(journalFilterSegId) : null;
+      const filteredEntries = filterId
+        ? entries.filter(e => Number(e.segmentId) === filterId)
+        : entries.slice();
+
+      if(filteredEntries.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "emptyBox";
+        empty.innerHTML =
+          `<div style="font-weight:900; color:var(--text); margin-bottom:6px;">Пока нет записей</div>
+           <div>Нажми на любой сектор на сфере и сделай первую запись.</div>`;
+        journalBody.appendChild(empty);
+        return;
+      }
+
+      const pinned = filteredEntries.filter(e => e.pinned).sort((a,b) => a.createdAt < b.createdAt ? 1 : -1);
+      const normal = filteredEntries.filter(e => !e.pinned).sort((a,b) => a.createdAt < b.createdAt ? 1 : -1);
+      const sorted = [...pinned, ...normal];
+
+      for(const e of sorted){
+        const block = document.createElement("div");
+        block.className = "entry";
+        block.dataset.id = e.id;
+
+        const dt = new Date(e.createdAt);
+        const when = dt.toLocaleString();
+
+        const pct = Math.max(0, Math.min(100, Number(e.progress || 0)));
+        const pctColor = progressColor(pct);
+        
+        block.innerHTML = `
+        <div class="entryTop">
+        <div></div> <!-- пустая колонка слева, чтобы кнопки остались справа -->
+        
+        <div class="entryRight">
+        <div class="entryBadge" title="${e.segmentName}"><span class="segEmoji">${e.segmentEmoji}</span></div>
+        <div class="progressPill" style="border-color:${pctColor}33;">
+        <span style="color:${pctColor};">${pct}%</span>
+        </div>
+        <button class="miniBtn noSelect progressBtn" title="Прогресс">📈</button>
+        <button class="miniBtn noSelect pinBtn ${e.pinned ? "pinned":""}" title="Закрепить">📌</button>
+        <button class="miniBtn noSelect delBtn" title="Удалить">🗑️</button>
+        <span class="entryDate">${when}</span>
+        </div>
+        </div>
+
+          <div class="entryText"></div>
+
+  <div class="pop" style="display:${openProgressForId === e.id ? "block" : "none"};">
+  <div class="popTop">
+  <div>Прогресс</div>
+  <div class="popVal"><span style="color:${pctColor};">${pct}%</span></div>
+  </div>
+  <div class="rangeWrap">
+  <input type="range" min="0" max="100" step="1" value="${pct}" data-open="${openProgressForId === e.id ? "1":"0"}">
+  </div>
+  </div>
+  `;
+
+
+        const textEl = block.querySelector(".entryText");
+        textEl.innerHTML = e.html;
+
+        const pinBtn = block.querySelector(".pinBtn");
+        const progBtn = block.querySelector(".progressBtn");
+        const delBtn  = block.querySelector(".delBtn");
+        const range   = block.querySelector('input[type="range"]');
+
+        pinBtn.addEventListener("click", () => togglePin(e.id));
+        progBtn.addEventListener("click", () => toggleProgressMenu(e.id));
+        delBtn.addEventListener("click", () => deleteEntry(e.id));
+
+        if(range){
+          setRangeGradient(range, pct);
+
+          range.addEventListener("input", () => {
+            const v = Number(range.value);
+            setRangeGradient(range, v);
+
+            const valEl = block.querySelector(".popVal");
+            const pill  = block.querySelector(".progressPill");
+            const c = progressColor(v);
+
+            valEl.innerHTML = `<span style="color:${c};">${v}%</span>`;
+            pill.innerHTML  = `<span style="color:${c};">${v}%</span>`;
+            pill.style.borderColor = `${c}33`;
+          });
+
+          range.addEventListener("change", () => {
+            const v = Number(range.value);
+            setProgress(e.id, v);
+          });
+        }
+
+        journalBody.appendChild(block);
+      }
+    }
+
+    function openAff(){
+      renderAffs();
+      if(!affModalBg.classList.contains("show")) setModalOpenState(true);
+      affModalBg.classList.add("show");
+      setTimeout(() => affInput.focus(), 0);
+    }
+    function closeAff(){
+      if(affModalBg.classList.contains("show")) setModalOpenState(false);
+      affModalBg.classList.remove("show");
+      setTimeout(() => { setVh(); updateBottomBarHeight(); }, 50);
+    }
+
+    function addAff(){
+      const raw = (affInput.value || "").trim();
+      if(!raw) return;
+
+      const item = {
+        id: crypto.randomUUID(),
+        text: raw,
+        createdAt: nowISO(),
+        pinned: false
+      };
+      affs.push(item);
+      saveJSON(LS.affs, affs);
+      affInput.value = "";
+      renderAffs();
+
+      registerActivityForStreak();
+      renderMetrics();
+    }
+
+    function toggleAffPin(id){
+      const idx = affs.findIndex(a => a.id === id);
+      if(idx === -1) return;
+      affs[idx].pinned = !affs[idx].pinned;
+      saveJSON(LS.affs, affs);
+      renderAffs();
+    }
+
+    function deleteAff(id){
+      const ok = confirm("Удалить аффирмацию?");
+      if(!ok) return;
+      affs = affs.filter(a => a.id !== id);
+      saveJSON(LS.affs, affs);
+      renderAffs();
+    }
+
+    function escapeText(t){
+      return (t || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    function renderAffs(){
+      affBody.innerHTML = "";
+
+      if(affs.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "emptyBox";
+        empty.innerHTML =
+          `<div style="font-weight:900; color:var(--text); margin-bottom:6px;">Пока нет аффирмаций</div>
+           <div>Добавь одну фразу выше — короткую, ясную и поддерживающую.</div>`;
+        affBody.appendChild(empty);
+        return;
+      }
+
+      const pinned = affs.filter(a => a.pinned).sort((a,b) => a.createdAt < b.createdAt ? 1 : -1);
+      const normal = affs.filter(a => !a.pinned).sort((a,b) => a.createdAt < b.createdAt ? 1 : -1);
+      const sorted = [...pinned, ...normal];
+
+      for(const a of sorted){
+        const block = document.createElement("div");
+        block.className = "entry";
+        block.dataset.id = a.id;
+
+        const dt = new Date(a.createdAt);
+        const when = dt.toLocaleString();
+        const quoted = `«${escapeText(a.text)}»`;
+
+        block.innerHTML = `
+          <div class="entryTop">
+            <div class="entryTag" title="Аффирмация">
+              <span style="font-size:16px">✨</span>
+            </div>
+
+            <div class="entryRight">
+              <button class="miniBtn noSelect pinBtn ${a.pinned ? "pinned":""}" title="Закрепить">📌</button>
+              <button class="miniBtn noSelect delBtn" title="Удалить">🗑️</button>
+              <span class="entryDate">${when}</span>
+            </div>
+          </div>
+
+          <div class="entryText" style="font-weight:900;">${quoted}</div>
+        `;
+
+        block.querySelector(".pinBtn").addEventListener("click", () => toggleAffPin(a.id));
+        block.querySelector(".delBtn").addEventListener("click", () => deleteAff(a.id));
+
+        affBody.appendChild(block);
+      }
+    }
+
+    function getOverallProgress(){
+      if(!entries.length) return 0;
+      const sum = entries.reduce((acc, e) => acc + (Number(e.progress) || 0), 0);
+      return Math.round(sum / entries.length);
+    }
+
+    function drawDonut(percent){
+      const canvas = donutCanvas;
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      const cssW = Math.max(220, Math.floor(canvas.parentElement?.clientWidth || 320));
+      const cssH = 220;
+
+      canvas.style.width = cssW + "px";
+      canvas.style.height = cssH + "px";
+      canvas.width = Math.floor(cssW * dpr);
+      canvas.height = Math.floor(cssH * dpr);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const p = Math.max(0, Math.min(100, Number(percent) || 0)) / 100;
+
+      const w = cssW, h = cssH;
+      const cx = Math.floor(w / 2);
+      const cy = Math.floor(h / 2);
+
+      const radius = Math.min(w, h) * 0.36;
+      const thickness = Math.max(10, Math.floor(radius * 0.28));
+
+      ctx.lineCap = "round";
+      ctx.lineWidth = thickness;
+
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const start = -Math.PI / 2;
+      const end = start + Math.PI * 2 * p;
+
+      const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      grad.addColorStop(0, "rgba(72,202,228,0.95)");
+      grad.addColorStop(1, "rgba(255,140,200,0.85)");
+
+      ctx.beginPath();
+      ctx.strokeStyle = grad;
+      ctx.arc(cx, cy, radius, start, end);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold 28px Courier New, monospace";
+      ctx.fillText(Math.round(p * 100) + "%", cx, cy - 2);
+
+      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      ctx.font = "12px Courier New, monospace";
+      ctx.fillText("за неделю", cx, cy + 22);
+    }
+
+    function renderProgressModal(){
+      const total = getOverallProgress();
+      const count = entries.length;
+
+      pTotal.textContent = `${total}%`;
+      pMeta.textContent = `${count} ${count===1 ? "запись" : (count>=2 && count<=4 ? "записи" : "записей")}`;
+
+      drawDonut(total);
+    }
+
+    function openProgress(){
+      progressModal.scrollTop = 0;
+      if(!progressModalBg.classList.contains("show")) setModalOpenState(true);
+      progressModalBg.classList.add("show");
+      requestAnimationFrame(() => {
+        renderProgressModal();
+      });
+    }
+
+    function closeProgress(){
+      if(progressModalBg.classList.contains("show")) setModalOpenState(false);
+      progressModalBg.classList.remove("show");
+      progressModal.scrollTop = 0;
+      setTimeout(() => { setVh(); updateBottomBarHeight(); }, 50);
+    }
+
+    const MED = {
+      styles: {
+        breath_44: { name: "Классика", cycle: [ ["Вдох",4], ["Выдох",4] ], hint: "Следи за движением круга. Вдох — расширение. Выдох — сжатие." },
+        box_4444:  { name: "Пранаяма", cycle: [ ["Вдох",4], ["Задержка",4], ["Выдох",4], ["Задержка",4] ], hint: "Ровно и спокойно. Если тяжело — дыши мягче, можно без задержек." },
+        silent:    { name: "Свободная", cycle: [ ["Фокус",999999] ], hint: "Просто сиди. Замечай мысли и возвращайся к дыханию." },
+      }
+    };
+
+    let medActive = null; // {id,targetSec,style,bell,ambient,startedAtMs,paused,totalPausedMs,pauseStartedMs,endedAtMs,completed}
+    let medTickRaf = 0;
+    let medCanvasRaf = 0;
+    let medLastCue = "";
+    let medCountdown = 0; // 3..0
+    let medCanvasState = { t0: 0, w: 0, h: 0, dpr: 1, dots: [] };
+
+    function saveMeds(){ saveJSON(LS.meds, medSessions); }
+
+    function fmtMMSS(sec){
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0");
+    }
+
+    function isoFromMs(ms){ return new Date(ms).toISOString(); }
+
+    function startOfWeekMs(dateMs){
+      const d = new Date(dateMs);
+      const day = (d.getDay() + 6) % 7; // Mon=0
+      d.setHours(0,0,0,0);
+      d.setDate(d.getDate() - day);
+      return d.getTime();
+    }
+
+    function switchMedTab(tab){
+      for(const b of medTabBtns){
+        const is = b.dataset.tab === tab;
+        b.classList.toggle("active", is);
+      }
+      medTabStart.style.display = (tab === "start") ? "block" : "none";
+      medTabStats.style.display = (tab === "stats") ? "block" : "none";
+
+      if(tab === "stats"){
+        medRun.style.display = "none";
+        medDone.style.display = "none";
+        renderMedStats();
+      }
+      const medTabsEl = document.querySelector('.medTabs');
+      if(medTabsEl){
+        const showTabs = (tab === "start" || tab === "stats") && medRun.style.display === "none" && medDone.style.display === "none";
+        medTabsEl.style.display = showTabs ? "flex" : "none";
+      }
+    }
+
+    function updateMedPreview(){
+      const styleKey = medStyle.value || "silent";
+      const st = MED.styles[styleKey] || MED.styles.silent;
+      medPreviewHint.textContent = st.hint;
+    }
+
+    function openMeditation(){
+      cancelMedLoops();
+      medRun.style.display = "none";
+      medDone.style.display = "none";
+      medTabStart.style.display = "block";
+      medTabStats.style.display = "none";
+      
+      const medTabsEl = document.querySelector('.medTabs');
+      if(medTabsEl) medTabsEl.style.display = "flex";
+      
+      switchMedTab("start");
+      updateMedPreview();
+      
+      if(!medModalBg.classList.contains("show")) setModalOpenState(true);
+      medModalBg.classList.add("show");
+      
+      requestAnimationFrame(() => {
+        if(medModalBg.classList.contains("show")){
+          updateMedCanvasSize();
+          drawMedCanvas(0, "idle");
+        }
+      });
+    }
+
+    function closeMeditation(){
+ 
+      if(medActive){
+        stopMeditation(false);
+      }
+      if(medModalBg.classList.contains("show")) setModalOpenState(false);
+      medModalBg.classList.remove("show");
+      cancelMedLoops();
+      setTimeout(() => { setVh(); updateBottomBarHeight(); }, 50);
+    }
+
+    function cancelMedLoops(){
+      if(medTickRaf){ cancelAnimationFrame(medTickRaf); medTickRaf = 0; }
+      if(medCanvasRaf){ cancelAnimationFrame(medCanvasRaf); medCanvasRaf = 0; }
+    }
+
+    function updateMedCanvasSize(){
+      if(!medCanvas) return;
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      const cssW = Math.max(240, Math.floor(medCanvas.parentElement?.clientWidth || 320));
+      // height adaptive: a bit taller on big screens, but safe
+      const cssH = Math.max(280, Math.min(420, Math.floor(cssW * 0.92)));
+
+      medCanvas.style.width = cssW + "px";
+      medCanvas.style.height = cssH + "px";
+      medCanvas.width = Math.floor(cssW * dpr);
+      medCanvas.height = Math.floor(cssH * dpr);
+
+      const ctx = medCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      medCanvasState.dpr = dpr;
+      medCanvasState.w = cssW;
+      medCanvasState.h = cssH;
+
+      const dotCount = Math.max(18, Math.min(42, Math.floor(cssW / 10)));
+      medCanvasState.dots = Array.from({length: dotCount}).map(() => ({
+        a: Math.random() * Math.PI * 2,
+        r: 0.22 + Math.random() * 0.55,
+        s: 0.15 + Math.random() * 0.55,
+        p: 0.3 + Math.random() * 0.7,
+      }));
+    }
+
+    function beginMeditation(){
+      if(medActive) return;
+
+      const targetSec = Number(medDuration.value || 300);
+      const styleKey = medStyle.value || "silent";
+      const st = MED.styles[styleKey] || MED.styles.silent;
+
+      medTabStart.style.display = "none";
+      medTabStats.style.display = "none";
+      for(const b of medTabBtns){ b.classList.remove("active"); }
+      
+      const medTabsEl = document.querySelector('.medTabs');
+      if(medTabsEl) medTabsEl.style.display = "none";
+
+      medRun.style.display = "flex";
+      medDone.style.display = "none";
+
+      medMicroHint.textContent = st.hint;
+
+      updateMedCanvasSize();
+      medCanvasState.t0 = performance.now();
+
+      medActive = {
+        id: crypto.randomUUID(),
+        targetSec,
+        style: styleKey,
+        startedAtMs: Date.now(),
+        paused: false,
+        totalPausedMs: 0,
+        pauseStartedMs: 0,
+        completed: false,
+        countdownEndedAtElapsedSec: null,
+      };
+
+      medCountdown = 3;
+      medPhase.textContent = "Подготовка…";
+      medCue.textContent = "Готовимся";
+      medTimer.textContent = fmtMMSS(targetSec);
+      tickMeditation(); // schedules itself
+      animateMedCanvas(); // schedules itself
+    }
+
+    function getElapsedSec(){
+      if(!medActive) return 0;
+      const now = Date.now();
+      const pausedExtra = medActive.paused ? (now - medActive.pauseStartedMs) : 0;
+      const elapsedMs = (now - medActive.startedAtMs) - medActive.totalPausedMs - pausedExtra;
+      return Math.max(0, elapsedMs / 1000);
+    }
+
+    function getRemainingSec(){
+      if(!medActive) return 0;
+      const rem = medActive.targetSec - getElapsedSec();
+      return rem;
+    }
+
+    function getCycleState(styleKey, elapsedSec){
+      const st = MED.styles[styleKey] || MED.styles.silent;
+      if(styleKey === "silent") return { label: "Фокус", phase: "Фокус", progress: 0.5 };
+
+      const cycle = st.cycle;
+      const total = cycle.reduce((a, it) => a + it[1], 0);
+      const t = elapsedSec % total;
+
+      let acc = 0;
+      for(const [label, dur] of cycle){
+        if(t < acc + dur){
+          const inside = t - acc;
+          const phaseProg = dur ? (inside / dur) : 0;
+          return { label, phase: label, progress: phaseProg, phaseDur: dur, phaseInside: inside, cycleTotal: total };
+        }
+        acc += dur;
+      }
+      return { label: cycle[0][0], phase: cycle[0][0], progress: 0 };
+    }
+
+    function tickMeditation(){
+      if(!medActive) return;
+
+      if(medActive.paused){
+        medTimer.textContent = fmtMMSS(getRemainingSec());
+        medPhase.textContent = "Пауза";
+        medCue.textContent = "Пауза";
+        medTickRaf = requestAnimationFrame(tickMeditation);
+        return;
+      }
+
+      if(medCountdown > 0){
+        medCue.textContent = String(medCountdown);
+        medPhase.textContent = "Подготовка…";
+        medCountdown -= 1;
+        if(medCountdown === 0){
+          medActive.countdownEndedAtElapsedSec = getElapsedSec();
+        }
+        medTickRaf = requestAnimationFrame(() => {
+          const t0 = performance.now();
+          const wait = () => {
+            if(!medActive || medActive.paused) return;
+            if(performance.now() - t0 >= 950){
+              tickMeditation();
+            }else{
+              medTickRaf = requestAnimationFrame(wait);
+            }
+          };
+          wait();
+        });
+        return;
+      }
+
+      const elapsed = getElapsedSec();
+      const rem = getRemainingSec();
+
+      medTimer.textContent = fmtMMSS(rem);
+
+      const cycleElapsed = medActive.countdownEndedAtElapsedSec != null
+        ? Math.max(0, elapsed - medActive.countdownEndedAtElapsedSec)
+        : 0;
+      const cyc = getCycleState(medActive.style, cycleElapsed);
+      medPhase.textContent = (medActive.style === "silent") ? "Фокус на дыхании" : `Сейчас: ${cyc.phase}`;
+      medCue.textContent = cyc.label;
+
+      if(rem <= 0.15){
+        stopMeditation(true);
+        return;
+      }
+
+      medTickRaf = requestAnimationFrame(tickMeditation);
+    }
+
+    function animateMedCanvas(){
+      if(!medActive) return;
+
+      const now = performance.now();
+      const t = (now - (medCanvasState.t0 || now)) / 1000;
+
+      let mode = "idle";
+      let amp = 0.4;
+      if(medActive.paused){
+        mode = "paused";
+        amp = 0.18;
+      }else if(medCountdown > 0){
+        mode = "countdown";
+        amp = 0.22;
+      }else{
+        mode = "run";
+        amp = 0.45;
+      }
+
+      drawMedCanvas(t, mode);
+
+      medCanvasRaf = requestAnimationFrame(animateMedCanvas);
+    }
+
+    function drawMedCanvas(t, mode){
+      if(!medCanvas) return;
+      const ctx = medCanvas.getContext("2d");
+      if(!ctx) return;
+
+      const w = medCanvasState.w || (medCanvas.clientWidth || 320);
+      const h = medCanvasState.h || 360;
+
+      ctx.clearRect(0,0,w,h);
+
+      ctx.fillStyle = "rgba(0,0,0,0)";
+      ctx.fillRect(0,0,w,h);
+
+      let s = 0.55;
+      let cue = "Фокус";
+
+      if(medActive){
+        if(mode === "paused"){
+          s = 0.52 + 0.02 * Math.sin(t*2);
+          cue = "Пауза";
+        }else if(mode === "countdown"){
+          
+          s = 0.52;
+          cue = "Готовимся";
+        }else{
+          const stKey = medActive.style || "silent";
+          if(stKey === "silent"){
+            s = 0.56 + 0.04 * Math.sin(t*1.2);
+            cue = "Фокус";
+          }else{
+            const cycleElapsed = medActive.countdownEndedAtElapsedSec != null
+              ? Math.max(0, getElapsedSec() - medActive.countdownEndedAtElapsedSec)
+              : 0;
+            const cyc = getCycleState(stKey, cycleElapsed);
+            cue = cyc.label;
+
+            if(cyc.label === "Вдох"){
+              s = 0.48 + 0.24 * cyc.progress;
+            }else if(cyc.label === "Выдох"){
+              s = 0.72 - 0.24 * cyc.progress;
+            }else{ // hold
+              s = 0.72 + 0.01 * Math.sin(t*3.4);
+            }
+          }
+        }
+      }
+
+      const cx = w/2;
+      const cy = h/2;
+      const R = Math.min(w,h) * 0.26;
+      const r = R * s;
+
+      const g1 = ctx.createRadialGradient(cx, cy, r*0.2, cx, cy, r*2.4);
+      g1.addColorStop(0, "rgba(109,94,252,0.26)");
+      g1.addColorStop(1, "rgba(109,94,252,0)");
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r*2.2, 0, Math.PI*2);
+      ctx.fill();
+
+      const g2 = ctx.createRadialGradient(cx - r*0.35, cy - r*0.35, r*0.2, cx, cy, r);
+      g2.addColorStop(0, "rgba(167,139,250,0.92)");
+      g2.addColorStop(0.55, "rgba(109,94,252,0.82)");
+      g2.addColorStop(1, "rgba(109,94,252,0.16)");
+
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(233,236,243,0.18)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r*1.04, 0, Math.PI*2);
+      ctx.stroke();
+
+      const dots = medCanvasState.dots || [];
+      for(const d of dots){
+        const a = d.a + t * d.s * 0.7;
+        const rr = r * (1.35 + d.r);
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.86;
+
+        const alpha = 0.10 + 0.25 * d.p;
+        ctx.fillStyle = `rgba(233,236,243,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2 + d.p*1.8, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      const fade = ctx.createLinearGradient(0, cy, 0, h);
+      fade.addColorStop(0, "rgba(0,0,0,0)");
+      fade.addColorStop(1, "rgba(0,0,0,0.14)");
+      ctx.fillStyle = fade;
+      ctx.fillRect(0,0,w,h);
+    }
+
+    function togglePause(){
+      if(!medActive) return;
+      if(medActive.paused){
+    
+        medActive.paused = false;
+        const now = Date.now();
+        medActive.totalPausedMs += (now - medActive.pauseStartedMs);
+        medActive.pauseStartedMs = 0;
+        medPauseBtn.textContent = "⏸ Пауза";
+      }else{
+       
+        medActive.paused = true;
+        medActive.pauseStartedMs = Date.now();
+        medPauseBtn.textContent = "▶️ Продолжить";
+      }
+    }
+
+    function stopMeditation(markCompleted){
+      if(!medActive) return;
+
+      const endedAtMs = Date.now();
+      const elapsed = getElapsedSec();
+      const actualSec = Math.max(0, Math.round(elapsed));
+      const completed = !!markCompleted;
+
+      medActive.endedAtMs = endedAtMs;
+      medActive.completed = completed;
+
+      cancelMedLoops();
+     
+      const session = {
+        id: medActive.id,
+        style: medActive.style,
+        targetSec: medActive.targetSec,
+        actualSec,
+        startedAt: isoFromMs(medActive.startedAtMs),
+        endedAt: isoFromMs(endedAtMs),
+        completed,
+      };
+      medSessions.push(session);
+      saveMeds();
+
+      showMeditationDone(session);
+
+      medActive = null;
+      medCountdown = 0;
+    }
+
+    function showMeditationDone(session){
+      medRun.style.display = "none";
+      medDone.style.display = "block";
+      
+      const medTabsEl = document.querySelector('.medTabs');
+      if(medTabsEl) medTabsEl.style.display = "none";
+
+      const mins = Math.round(session.actualSec / 60);
+      const sName = (MED.styles[session.style]?.name) || "Медитация";
+      const doneText = session.completed
+        ? `${mins || 1} мин • ${sName}. Отличная работа.`
+        : `Завершено досрочно • ${mins || 1} мин • ${sName}. Всё равно зачёт.`;
+
+      medDoneSub.textContent = doneText;
+
+      const now = Date.now();
+      const weekStart = startOfWeekMs(now);
+      const thisWeek = medSessions.filter(x => new Date(x.startedAt).getTime() >= weekStart);
+      const weekCount = thisWeek.length;
+      const weekMin = Math.round(thisWeek.reduce((a,x)=>a + (Number(x.actualSec)||0),0) / 60);
+
+      const compRate = (() => {
+        if(!thisWeek.length) return 0;
+        const c = thisWeek.filter(x=>x.completed).length;
+        return Math.round((c/thisWeek.length)*100);
+      })();
+
+      medDoneGrid.innerHTML = `
+        <div class="medDoneStat">
+          <div class="medDoneK">Сессий на неделе</div>
+          <div class="medDoneV">${weekCount}</div>
+        </div>
+        <div class="medDoneStat">
+          <div class="medDoneK">Минут на неделе</div>
+          <div class="medDoneV">${weekMin}</div>
+        </div>
+        <div class="medDoneStat">
+          <div class="medDoneK">Текущая сессия</div>
+          <div class="medDoneV">${fmtMMSS(session.actualSec)}</div>
+        </div>
+        <div class="medDoneStat">
+          <div class="medDoneK">Завершение</div>
+          <div class="medDoneV">${compRate}%</div>
+        </div>
+      `;
+
+      for(const b of medTabBtns){ b.classList.remove("active"); }
+    }
+
+    function renderMedStats(){
+     
+      const now = Date.now();
+      const weekStart = startOfWeekMs(now);
+      const last7 = now - 7*24*60*60*1000;
+
+      const week = medSessions.filter(s => new Date(s.startedAt).getTime() >= weekStart);
+      const last7d = medSessions.filter(s => new Date(s.startedAt).getTime() >= last7);
+
+      const total = medSessions.length;
+      const totalMin = Math.round(medSessions.reduce((a,s)=>a + (Number(s.actualSec)||0),0) / 60);
+
+      const weekCount = week.length;
+      const weekMin = Math.round(week.reduce((a,s)=>a + (Number(s.actualSec)||0),0) / 60);
+
+      const compRate = (arr) => {
+        if(!arr.length) return 0;
+        const c = arr.filter(s=>s.completed).length;
+        return Math.round((c/arr.length)*100);
+      };
+
+      const bestHour = (() => {
+        if(!medSessions.length) return "—";
+        const buckets = new Array(24).fill(0);
+        for(const s of medSessions){
+          const h = new Date(s.startedAt).getHours();
+          buckets[h] += (Number(s.actualSec)||0);
+        }
+        let best = 0;
+        for(let i=1;i<24;i++) if(buckets[i] > buckets[best]) best = i;
+        return String(best).padStart(2,"0") + ":00";
+      })();
+
+      const streakDays = (() => {
+        if(!medSessions.length) return 0;
+        
+        const days = Array.from(new Set(medSessions.map(s => dayKeyFromISO(s.startedAt)))).sort();
+       
+        let best = 1, cur = 1;
+        for(let i=1;i<days.length;i++){
+          const prev = new Date(days[i-1]).getTime();
+          const curMs = new Date(days[i]).getTime();
+          const diff = (curMs - prev) / (24*60*60*1000);
+          if(diff === 1){
+            cur += 1;
+            best = Math.max(best, cur);
+          }else{
+            cur = 1;
+          }
+        }
+        return days.length ? best : 0;
+      })();
+
+      medStatsGrid.innerHTML = `
+        <div class="medStatCard">
+          <div class="medStatK">На неделе</div>
+          <div class="medStatV">${weekCount} сессий</div>
+          <div class="medStatS">${weekMin} минут</div>
+        </div>
+        <div class="medStatCard">
+          <div class="medStatK">Завершение (7 дней)</div>
+          <div class="medStatV">${compRate(last7d)}%</div>
+          <div class="medStatS">${last7d.length} сессий</div>
+        </div>
+        <div class="medStatCard">
+          <div class="medStatK">Всего</div>
+          <div class="medStatV">${total} сессий</div>
+          <div class="medStatS">${totalMin} минут</div>
+        </div>
+        <div class="medStatCard">
+          <div class="medStatK">Самое продуктивное время</div>
+          <div class="medStatV">${bestHour}</div>
+          <div class="medStatS">по сумме минут</div>
+        </div>
+        <div class="medStatCard" style="grid-column:1 / -1;">
+          <div class="medStatK">Самая длинная серия дней</div>
+          <div class="medStatV">${streakDays} 🔥</div>
+          <div class="medStatS">по дням с медитацией</div>
+        </div>
+      `;
+
+      renderMedHistory();
+    }
+
+    function styleLabel(styleKey){
+      return (MED.styles[styleKey]?.name) || "Медитация";
+    }
+
+    function renderMedHistory(){
+      medHistoryBody.innerHTML = "";
+
+      if(!medSessions.length){
+        const empty = document.createElement("div");
+        empty.className = "emptyBox";
+        empty.innerHTML =
+          `<div style="font-weight:900; color:var(--text); margin-bottom:6px;">Пока нет сессий</div>
+           <div>Сделай первую медитацию — и здесь появится история и статистика.</div>`;
+        medHistoryBody.appendChild(empty);
+        return;
+      }
+
+      const sorted = medSessions.slice().sort((a,b) => (a.startedAt < b.startedAt ? 1 : -1)).slice(0, 14);
+
+      for(const s of sorted){
+        const row = document.createElement("div");
+        row.className = "medHistoryRow";
+
+        const dt = new Date(s.startedAt);
+        const when = dt.toLocaleString();
+
+        const minutes = Math.max(1, Math.round((Number(s.actualSec)||0)/60));
+        const badgeText = s.completed ? "✅ завершено" : "⏹ досрочно";
+
+        row.innerHTML = `
+          <div class="medHistoryLeft">
+            <div class="medHistoryMain">${styleLabel(s.style)} • ${minutes} мин</div>
+            <div class="medHistorySub">${when}</div>
+          </div>
+          <div class="medHistoryRight">
+            <div class="medBadge">${badgeText}</div>
+            <div class="medHistorySub">${fmtMMSS(Number(s.actualSec)||0)}</div>
+          </div>
+        `;
+        medHistoryBody.appendChild(row);
+      }
+    }
+
+    function clearMeditations(){
+      const ok = confirm("Очистить всю статистику медитаций? Это нельзя отменить.");
+      if(!ok) return;
+      medSessions = [];
+      saveMeds();
+      renderMedStats();
+    }
+
+
+    document.addEventListener("gesturestart", (e) => e.preventDefault());
+    document.addEventListener("gesturechange", (e) => e.preventDefault());
+    document.addEventListener("gestureend", (e) => e.preventDefault());
+
+    function isAnyModalOpen(){
+      return entryModalBg.classList.contains("show") || journalModalBg.classList.contains("show")
+        || progressModalBg.classList.contains("show") || medModalBg.classList.contains("show") || affModalBg.classList.contains("show");
+    }
+    document.addEventListener("touchmove", (e) => {
+      if(isAnyModalOpen() && e.target.closest(".modal")) return;
+      if(e.target.closest(".sphereWrap")) return;
+      e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("wheel", (e) => {
+      if(isAnyModalOpen() && e.target.closest(".modal")) return;
+      if(e.target.closest(".sphereWrap")) return;
+      e.preventDefault();
+    }, { passive: false });
+
+    themeBtn.addEventListener("click", toggleTheme);
+
+    entryClose.addEventListener("click", closeEntry);
+    entryModalBg.addEventListener("click", (e) => { if(e.target === entryModalBg) closeEntry(); });
+    saveEntryBtn.addEventListener("click", saveEntry);
+
+    openJournalBtn.addEventListener("click", openJournal);
+    journalClose.addEventListener("click", closeJournal);
+    journalModalBg.addEventListener("click", (e) => { if(e.target === journalModalBg) closeJournal(); });
+
+    journalFilter.addEventListener("change", () => {
+      journalFilterSegId = journalFilter.value || "";
+      openProgressForId = null;
+      renderJournal();
+    });
+
+    openAffBtn.addEventListener("click", openAff);
+    affClose.addEventListener("click", closeAff);
+    affModalBg.addEventListener("click", (e) => { if(e.target === affModalBg) closeAff(); });
+    affAddBtn.addEventListener("click", addAff);
+    affInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter" && !e.shiftKey){
+        e.preventDefault();
+        addAff();
+      }
+    });
+
+    openProgressBtn.addEventListener("click", openProgress);
+    progressClose.addEventListener("click", closeProgress);
+    progressModalBg.addEventListener("click", (e) => { if(e.target === progressModalBg) closeProgress(); });
+
+    openMedBtn.addEventListener("click", openMeditation);
+    medClose.addEventListener("click", closeMeditation);
+    medModalBg.addEventListener("click", (e) => { if(e.target === medModalBg) closeMeditation(); });
+
+    for(const b of medTabBtns){
+      b.addEventListener("click", () => switchMedTab(b.dataset.tab));
+    }
+
+    medStyle.addEventListener("change", updateMedPreview);
+
+    medStartBtn.addEventListener("click", beginMeditation);
+
+    medPauseBtn.addEventListener("click", togglePause);
+
+    medStopBtn.addEventListener("click", () => {
+      const ok = confirm("Закончить медитацию досрочно?");
+      if(ok) stopMeditation(false);
+    });
+
+    medDoneBtn.addEventListener("click", () => {
+      medDone.style.display = "none";
+    
+      switchMedTab("start");
+    });
+
+    medDoneToStatsBtn.addEventListener("click", () => {
+      medDone.style.display = "none";
+      switchMedTab("stats");
+    });
+
+    medClearBtn.addEventListener("click", clearMeditations);
+
+    window.addEventListener("resize", () => {
+      if(medModalBg.classList.contains("show")){
+        updateMedCanvasSize();
+      }
+    });
+
+
+    function isMobileDevice(){
+      return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.matchMedia('(max-width: 768px)').matches;
+    }
+    const desktopBlockEl = document.getElementById("desktopBlock");
+    const appRootEl = document.getElementById("appRoot");
+    if(desktopBlockEl && !isMobileDevice()){
+      desktopBlockEl.classList.add("show");
+      desktopBlockEl.setAttribute("aria-hidden", "false");
+      if(appRootEl) appRootEl.setAttribute("aria-hidden", "true");
+    } else if(desktopBlockEl){
+      desktopBlockEl.classList.remove("show");
+      desktopBlockEl.setAttribute("aria-hidden", "true");
+    }
+
+    const ro = new ResizeObserver(() => {
+      updateBottomBarHeight();
+      requestSphereLayout();
+      if(progressModalBg.classList.contains("show")){
+        renderProgressModal();
+      }
+
+      if(medModalBg.classList.contains("show")){
+        updateMedCanvasSize();
+        if(medRun.style.display !== "none" && medActive){
+          // running: canvas loop already
+        }else{
+          drawMedCanvas(0, "idle");
+        }
+        if(medTabStats.style.display !== "none"){
+          renderMedStats();
+        }
+      }
+    });
+
+    initTheme();
+    setVh();
+    window.addEventListener("resize", () => { setVh(); updateBottomBarHeight(); requestSphereLayout(); });
+    window.addEventListener("orientationchange", () => { setVh(); updateBottomBarHeight(); requestSphereLayout(); });
+
+    normalizeStreakOnBoot();
+    renderMetrics();
+    buildSphere();
+    ro.observe(sphereWrap);
+
+    requestAnimationFrame(() => {
+      updateBottomBarHeight();
+      requestSphereLayout();
+    });
+
+    setTimeout(function(){
+      if(!sphereHintEverDismissed && sphereHint) showSphereHint();
+    }, 1200);
+
+    requestSphereLayout();
+  </script>
+</body>
+</html>
